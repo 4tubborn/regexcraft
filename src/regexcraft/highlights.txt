@@ -1,0 +1,250 @@
+'''
+# C Minus
+RULES = {
+    "identifier": (r"[A-Za-z_][A-Za-z_0-9]*","9CDCFE"),
+    "number": (r"[0-9]+","B5CEA8"),
+    "equal": (r"==?","D4D4D4"),
+    "space": (r" +","D4D4D4"),
+    "breaks": (r"[\t\r\n]+","D4D4D4"),
+    "line": (r"//[^\r\n]*","6A9955"),
+    "block": (r"/\*([^*]|\*+[^*/])*\**/?","6A9955"),
+    "string": (r'"([^"\\]|\\[\s\S])*("|\\)?',"CE9178"),
+    "operator": (r"!=|<=|>=|[+*/%<>!-]","D4D4D4"),
+    "other": (r"[\s\S]","D4D4D4"),
+}
+WORDS = {"int":"569CD6","void":"569CD6",**dict.fromkeys(["if","else","while","return"],"C586C0")}
+'''
+
+'''
+# Lisp
+RULES = {
+    "space": (r" +", "D4D4D4"),
+    "breaks": (r"[\t\r\n]+", "D4D4D4"),
+    "line": (r";[^\r\n]*", "6A9955"),
+    "block": (r"#\|([^|]|\|+[^|#])*\|*(\|#)?", "6A9955"),
+    "string": (r'"([^"\\]|\\[\s\S])*("|\\)?', "CE9178"),
+    "number": (r"[+-]?([0-9]+/[0-9]+|([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?)", "B5CEA8"),
+    "bracket": (r"[()]", "D4D4D4"),
+    "quote": (r"#'|,@|['`,]", "C586C0"),
+    "keyword": (r":[^() \t\r\n;'`,\"]+", "4EC9B0"),
+    "operator": (r"<=|>=|/=|[+*/=<>-]", "DCDCAA"),
+    "identifier": (r"[^() \t\r\n;'`,\"]+", "9CDCFE"),
+    "other": (r"[\s\S]", "D4D4D4"),
+}
+
+WORDS = {
+    **dict.fromkeys([
+        "defun", "defmacro", "defvar", "defparameter",
+        "defconstant", "define", "lambda", "let", "let*",
+        "labels", "flet"
+    ], "569CD6"),
+
+    **dict.fromkeys([
+        "if", "cond", "case", "when", "unless",
+        "and", "or", "quote", "function", "progn",
+        "begin", "set!", "setq", "setf", "loop",
+        "do", "dolist", "dotimes", "return"
+    ], "C586C0"),
+
+    **dict.fromkeys([
+        "car", "cdr", "cons", "list", "append",
+        "atom", "eq", "equal", "null", "not",
+        "eval", "apply", "mapcar", "print",
+        "read", "length", "reverse", "assoc"
+    ], "DCDCAA"),
+
+    **dict.fromkeys([
+        "nil", "t", "#t", "#f"
+    ], "569CD6"),
+}
+'''
+
+'''
+# Mardown Minecraft
+RULES = {
+    "identifier": (r"[^*~`\[\]()!#$>\r\n \t\\-]+", "D4D4D4"),
+    "bold": (r"\*\*[^*\n]+\*\*", "569CD6"),
+    "italic": (r"\*[^*\n]+\*", "C586C0"),
+    "strike": (r"~~[^~\n]+~~", "808080"),
+    "code": (r"`[^`\n]+`", "CE9178"),
+    "link": (r"\[[^\]\n]+\]\([^)]+\)", "4EC9B0"),
+    "format": (r"\$[0-9a-fk-or]", "DCDCAA"),
+    "other": (r"[\s\S]", "D4D4D4"),
+}
+
+WORDS = {}
+'''
+
+'''
+# Python
+RULES = {
+    "identifier": (r"[A-Za-z_][A-Za-z_0-9]*", "9CDCFE"),
+    "number": (r"0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?[jJ]?", "B5CEA8"),
+    "space": (r" +", "D4D4D4"),
+    "breaks": (r"[\t\r\n]+", "D4D4D4"),
+    "line": (r"#[^\r\n]*", "6A9955"),
+'''    "string": (r'''[rRuUbBfF]?("([^"\\\r\n]|\\.)*"|'([^'\\\r\n]|\\.)*')''', "CE9178"),
+'''    "decorator": (r"@[A-Za-z_][A-Za-z_0-9.]*", "DCDCAA"),
+    "operator": (r"\*\*=?|//=?|<<=?|>>=?|:=|->|[+\-*/%=<>!&|^@]=?|~", "D4D4D4"),
+    "bracket": (r"[()\[\]{}]", "D4D4D4"),
+    "other": (r"[\s\S]", "D4D4D4"),
+}
+
+WORDS = {
+    **dict.fromkeys([
+        "def", "class", "lambda", "global", "nonlocal",
+        "True", "False", "None"
+    ], "569CD6"),
+
+    **dict.fromkeys([
+        "if", "elif", "else", "for", "while", "break",
+        "continue", "return", "yield", "pass", "import",
+        "from", "as", "try", "except", "finally", "raise",
+        "assert", "with", "async", "await", "del",
+        "match", "case"
+    ], "C586C0"),
+
+    **dict.fromkeys([
+        "and", "or", "not", "in", "is"
+    ], "569CD6"),
+
+    **dict.fromkeys([
+        "int", "float", "str", "bool", "list", "tuple",
+        "dict", "set", "bytes", "bytearray", "object",
+        "complex", "type", "range", "frozenset"
+    ], "4EC9B0"),
+
+    **dict.fromkeys([
+        "print", "input", "len", "sum", "min", "max",
+        "abs", "round", "sorted", "reversed", "enumerate",
+        "zip", "map", "filter", "open", "isinstance",
+        "hasattr", "getattr", "setattr", "super"
+    ], "DCDCAA"),
+
+    **dict.fromkeys([
+        "self", "cls", "__name__", "__file__"
+    ], "569CD6"),
+}
+'''
+
+# mcfunction
+
+RULES = {
+    # 空白字符
+    "space": (r" +", "D4D4D4"),
+    "breaks": (r"[\t\r\n]+", "D4D4D4"),
+
+    # 注释
+    "line": (r"#([ \t>!#][^\r\n]*)?|\.\.\.[^\r\n]*", "6A9955"),
+
+    # 字符串
+    "string": (r"\"([^\"\\\r\n]|\\.)*\"|'([^'\\\r\n]|\\.)*'", "CE9178"),
+    # 宏参数
+    "macro": (r"\$\([A-Za-z0-9_]+\)", "C586C0"),
+
+    # 实体选择器
+    "selector": (r"@[a-z]+", "4EC9B0"),
+
+    # UUID
+    "uuid": (r"[0-9a-fA-F]+(-[0-9a-fA-F]+){4}", "B5CEA8"),
+
+    # 资源位置及标签
+    "resource": (r"#?[a-z0-9_.-]+:[a-z0-9_./-]+", "4EC9B0"),
+
+    # 相对坐标、局部坐标
+    "coordinate": (r"[~^]([+-]?([0-9]+(\.[0-9]+)?|\.[0-9]+))?", "B5CEA8"),
+
+    # 数字及 NBT 数字后缀
+    "number": (r"[+-]?([0-9]+[bBsSlL]|([0-9]+(\.[0-9]+)?|\.[0-9]+)([eE][+-]?[0-9]+)?[fFdD]?)", "B5CEA8"),
+
+    # 假名玩家
+    "fakeplayer": (r"[#%$][A-Za-z0-9_.#%$-]+", "DCDCAA"),
+
+    # 标识符
+    "identifier": (r"[A-Za-z_][A-Za-z0-9_.#%$]*", "9CDCFE"),
+
+    # 括号
+    "bracket": (r"[(){}\[\]]", "FFD700"),
+
+    # 运算符
+    "operator": (r"\.\.|[<>!=+*/%-]=|><|[~^%?!+*<>\\/|&=.:,;$-]", "D4D4D4"),
+
+    # 其他字符
+    "other": (r"[\s\S]", "D4D4D4"),
+}
+
+WORDS = {
+    # 命令
+    **dict.fromkeys("""
+        advancement attribute ban banlist bossbar clear
+        clone damage data datapack debug defaultgamemode
+        deop dialog difficulty effect enchant execute
+        experience fetchprofile fill fillbiome forceload
+        function gamemode gamerule give help item
+        jfr kick kill list locate loot me msg op
+        pardon particle perf place playsound publish
+        random recipe reload return ride rotate
+        save schedule scoreboard seed setblock
+        setidletimeout setworldspawn spawnpoint spectate
+        spreadplayers stop stopsound summon tag team
+        teammsg teleport tell tellraw test tick time
+        title tm tp transfer trigger version weather
+        whitelist worldborder xp
+    """.split(), "DCDCAA"),
+
+    # execute 子命令
+    **dict.fromkeys("""
+        align anchored as at facing in positioned
+        rotated on summon store if unless run
+    """.split(), "C586C0"),
+
+    # 条件及参数类型
+    **dict.fromkeys("""
+        block blocks biome dimension entity items
+        loaded predicate score storage result success
+        matches all masked feet eyes
+    """.split(), "569CD6"),
+
+    # scoreboard
+    **dict.fromkeys("""
+        objectives players add remove set reset
+        enable operation get modify display
+        setdisplay dummy trigger
+    """.split(), "569CD6"),
+
+    # data、item、loot 等子命令
+    **dict.fromkeys("""
+        merge append prepend insert from value
+        string replace with mainhand offhand
+        destroy keep hollow outline strict
+        grant revoke only everything through
+        until clear query push pop
+    """.split(), "569CD6"),
+
+    # 数据类型
+    **dict.fromkeys("""
+        byte short int long float double
+    """.split(), "4EC9B0"),
+
+    # 布尔值
+    **dict.fromkeys("""
+        true false True False
+    """.split(), "569CD6"),
+
+    # 实体选择器参数
+    **dict.fromkeys("""
+        x y z dx dy dz distance scores type
+        name team limit sort level gamemode
+        x_rotation y_rotation advancements nbt
+    """.split(), "9CDCFE"),
+
+    # 常量
+    **dict.fromkeys("""
+        nearest furthest random arbitrary
+        survival creative adventure spectator
+        peaceful easy normal hard
+        force normal master music record
+        hostile neutral player ambient voice
+        nearest overworld
+    """.split(), "4FC1FF"),
+}

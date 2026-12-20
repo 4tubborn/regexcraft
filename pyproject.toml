@@ -1,0 +1,20 @@
+[project]
+name = "regexcraft"
+version = "0.1.0"
+description = "A Minecraft datapack that brings syntax highlighting to the game."
+readme = "README.md"
+authors = [
+    { name = "4tubborn", email = "highocean106@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beet==0.112.2",
+    "interegular==0.3.3",
+]
+
+[project.scripts]
+regexcraft = "regexcraft:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"

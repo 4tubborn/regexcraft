@@ -1,0 +1,9 @@
+name: RegexCraft
+output: build
+pipeline:
+  - regexcraft.plugin
+data_pack:
+  zipped: true
+  name: RegexCraft
+  min_format: [94, 1]
+  max_format: [94, 1]
